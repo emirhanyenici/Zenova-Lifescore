@@ -1,65 +1,121 @@
-import Image from "next/image";
+import Container from "@/components/Container";
+import {
+  ScoreIcon,
+  CoachIcon,
+  CameraIcon,
+  SyncIcon,
+  ReportIcon,
+  HeartIcon,
+} from "@/components/icons";
+
+const FEATURES = [
+  {
+    icon: ScoreIcon,
+    title: "One daily LifeScore",
+    body: "Sleep, nutrition, workouts, and recovery roll up into a single score every day, so you always know where you stand at a glance.",
+  },
+  {
+    icon: CoachIcon,
+    title: "AI coach",
+    body: "Ask questions, get a plan adjusted to your progress, and receive a weekly report that explains what actually moved your score.",
+  },
+  {
+    icon: CameraIcon,
+    title: "Snap a meal, done",
+    body: "Take a photo of your food and the AI estimates calories and macros per item — no manual search, no guessing portions.",
+  },
+  {
+    icon: SyncIcon,
+    title: "Apple Health & Health Connect",
+    body: "Connect once and your steps, sleep, weight, and workouts sync in automatically. Read-only — Zenova never writes back to your health data.",
+  },
+  {
+    icon: ReportIcon,
+    title: "Weekly reports",
+    body: "A clear breakdown of the week — trends, wins, and where to focus next — exportable as a PDF.",
+  },
+  {
+    icon: HeartIcon,
+    title: "Built for consistency",
+    body: "Streaks, plateau detection, and fatigue tracking that adapt your plan instead of just logging numbers.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="border-b border-border-subtle bg-bg-secondary">
+        <Container className="flex flex-col items-center gap-6 py-24 text-center">
+          <p className="text-sm font-semibold uppercase tracking-wide text-accent-primary">
+            Your health, in one score
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+          <h1 className="font-display max-w-3xl text-4xl font-bold tracking-tight text-text-primary sm:text-5xl">
+            Zenova LifeScore
+          </h1>
+          <p className="max-w-xl text-lg leading-relaxed text-text-secondary">
+            One number that reflects how your sleep, nutrition, workouts, and
+            recovery actually add up — with an AI coach to help you improve it.
+          </p>
+          {/* Zenova is currently in private beta — swap this section for real
+              App Store / Play Store badges once the app is publicly listed. */}
+          <div id="download" className="flex flex-col items-center gap-3 pt-4">
+            <span className="rounded-full bg-accent-dim px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-accent-primary">
+              Currently in beta
+            </span>
+            <a
+              href="/contact"
+              className="rounded-full bg-accent-primary px-6 py-3 text-sm font-semibold text-text-inverse transition-colors hover:bg-accent-primary/90"
+            >
+              Get early access
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      <section>
+        <Container className="py-20">
+          <div className="mb-12 text-center">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">
+              Everything your health data needs to actually mean something
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((feature) => (
+              <div
+                key={feature.title}
+                className="rounded-2xl border border-border-subtle bg-bg-secondary p-6 shadow-sm"
+              >
+                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-dim text-accent-primary">
+                  <feature.icon className="h-5 w-5" />
+                </div>
+                <h3 className="font-display mb-2 text-base font-semibold text-text-primary">
+                  {feature.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-text-secondary">
+                  {feature.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-border-subtle bg-bg-secondary">
+        <Container className="flex flex-col items-center gap-4 py-16 text-center">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-text-primary">
+            Ready to see your LifeScore?
+          </h2>
+          <p className="max-w-md text-sm text-text-secondary">
+            Zenova is currently in beta on iOS, with Android on the way.
+          </p>
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
+            className="mt-2 rounded-full bg-accent-primary px-6 py-3 text-sm font-semibold text-text-inverse transition-colors hover:bg-accent-primary/90"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            Get early access
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        </Container>
+      </section>
+    </>
   );
 }

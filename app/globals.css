@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ported from aura-health/constants/colors.ts — the app's nature/green palette */
+  --color-bg-primary: #f2f6f3;
+  --color-bg-secondary: #ffffff;
+  --color-bg-tertiary: #e9f0ea;
+
+  --color-accent-primary: #059669;
+  --color-accent-soft: #34d399;
+  --color-accent-glow: rgba(5, 150, 105, 0.14);
+  --color-accent-dim: rgba(5, 150, 105, 0.08);
+
+  --color-violet-primary: #7c3aed;
+
+  --color-status-success: #16a34a;
+  --color-status-warning: #d97706;
+  --color-status-danger: #dc2626;
+  --color-status-info: #0d9488;
+
+  --color-text-primary: #14261c;
+  --color-text-secondary: #415247;
+  --color-text-tertiary: #8aa294;
+  --color-text-inverse: #ffffff;
+
+  --color-border-subtle: rgba(20, 38, 28, 0.06);
+  --color-border-default: rgba(20, 38, 28, 0.1);
+  --color-border-strong: rgba(20, 38, 28, 0.2);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-tertiary: var(--color-bg-tertiary);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-accent-primary: var(--color-accent-primary);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-accent-glow: var(--color-accent-glow);
+  --color-accent-dim: var(--color-accent-dim);
+
+  --color-violet-primary: var(--color-violet-primary);
+
+  --color-status-success: var(--color-status-success);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-danger: var(--color-status-danger);
+  --color-status-info: var(--color-status-info);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-inverse: var(--color-text-inverse);
+
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-default: var(--color-border-default);
+  --color-border-strong: var(--color-border-strong);
+
+  --font-display: var(--font-outfit);
+  --font-body: var(--font-dm-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
 }
