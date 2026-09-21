@@ -4,7 +4,7 @@ const FOOTER_LINKS = [
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
-  { href: "/terms", label: "Terms of Service" },
+  { href: "/terms", label: "Terms of Use" },
   { href: "/delete-account", label: "Delete Account" },
 ];
 

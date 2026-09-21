@@ -3,8 +3,8 @@ import Container from "@/components/Container";
 import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "The terms that govern your use of Zenova LifeScore.",
+  title: "Terms of Use (EULA)",
+  description: "The Terms of Use / End User License Agreement that govern your use of Zenova LifeScore, including auto-renewable subscription terms.",
 };
 
 const LAST_UPDATED = "September 21, 2026";
@@ -32,13 +32,14 @@ function Section({
 export default function TermsPage() {
   return (
     <>
-      <PageHero eyebrow="Legal" title="Terms of Service" description={`Last updated ${LAST_UPDATED}`} />
+      <PageHero eyebrow="Legal" title="Terms of Use (EULA)" description={`End User License Agreement · Last updated ${LAST_UPDATED}`} />
       <Container className="max-w-3xl space-y-10 py-16">
         <Section title="Agreement">
           <p>
-            These terms govern your use of the Zenova LifeScore app. By
-            creating an account or using the app, you agree to them. If you
-            don&apos;t agree, please don&apos;t use Zenova.
+            These Terms of Use form the End User License Agreement (EULA)
+            between you and Zenova LifeScore. By creating an account or using
+            the app, you agree to them. If you don&apos;t agree, please
+            don&apos;t use Zenova.
           </p>
         </Section>
 
@@ -55,8 +56,13 @@ export default function TermsPage() {
           <p>
             Zenova offers optional Pro features via auto-renewing
             subscriptions, billed through the Apple App Store or Google Play.
-            Price and billing period are shown on the subscription screen
-            before purchase.
+            Currently available plans are <strong>Zenova Pro — Yearly</strong>{" "}
+            (1-year subscription, $49.99 / year) and{" "}
+            <strong>Zenova Pro — Monthly</strong> (1-month subscription,
+            $7.99 / month). Prices may vary by region and are shown in your
+            local currency on the subscription screen before purchase.
+            Payment is charged to your Apple ID or Google account at
+            confirmation of purchase.
           </p>
           <p>
             Subscriptions renew automatically unless canceled at least 24
