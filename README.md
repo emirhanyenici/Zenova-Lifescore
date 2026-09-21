@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zenova LifeScore — website
 
-## Getting Started
+Marketing and legal site for the [Zenova LifeScore](https://github.com/emirhanyenici/Fitness-APP)
+app, served at **https://zenovaapp.com**. Next.js 16 · React 19 · Tailwind 4.
 
-First, run the development server:
+## Pages
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Landing page (feature overview, download CTA) |
+| `/about` | About |
+| `/contact` | Support contact |
+| `/privacy` | Privacy Policy — linked from the app (Profile, Paywall) and store listings |
+| `/terms` | Terms of Service — linked from the app (Profile, Paywall) and store listings |
+| `/delete-account` | Account deletion instructions (required by Google Play / App Store) |
+
+The `/privacy` and `/terms` URLs are hardcoded in the app
+(`app/(tabs)/profile.tsx`, `app/paywall.tsx`) — don't rename them.
+
+## Keeping legal pages in sync with the app
+
+Whenever the app adds a data flow or third-party service, update
+`app/privacy/page.tsx` (and bump `LAST_UPDATED`). Currently disclosed:
+Supabase, xAI (Grok), RevenueCat, PostHog, USDA FoodData Central,
+Open Food Facts, ExerciseDB, wger, Apple Health / Health Connect, and the
+opt-in leaderboard.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Once the app is publicly listed, replace the "Currently in beta" block in
+`app/page.tsx` (`#download`) with App Store / Play Store badges.

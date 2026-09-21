@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "How Zenova LifeScore collects, uses, and protects your data.",
 };
 
-const LAST_UPDATED = "July 20, 2026";
+const LAST_UPDATED = "September 21, 2026";
 const CONTACT_EMAIL = "emirhanync@gmail.com";
 
 function Section({
@@ -105,12 +105,25 @@ export default function PrivacyPage() {
               does not include your health data or AI conversations.
             </li>
             <li>
-              <strong>USDA FoodData Central &amp; ExerciseDB</strong> — public
-              nutrition and exercise reference databases we query to power
-              food search and workout demos. No personal data is sent to
-              these services beyond the search term you enter.
+              <strong>USDA FoodData Central, Open Food Facts, ExerciseDB
+              &amp; wger</strong> — public nutrition and exercise reference
+              databases we query to power food search and workout demos. No
+              personal data is sent to these services beyond the search term
+              you enter.
             </li>
           </ul>
+        </Section>
+
+        <Section title="Leaderboard (optional)">
+          <p>
+            Zenova has an opt-in global leaderboard. If you choose to join,
+            the nickname you pick, your current streak, your 7-day average
+            LifeScore and an effort score are visible to other Zenova users.
+            Nothing else — no email, profile details, health data or logs —
+            is shared. You can leave the leaderboard at any time from the
+            app, which removes your entry immediately; deleting your account
+            removes it as well.
+          </p>
         </Section>
 
         <Section title="What we don't do">

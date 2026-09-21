@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "The terms that govern your use of Zenova LifeScore.",
 };
 
-const LAST_UPDATED = "July 20, 2026";
+const LAST_UPDATED = "September 21, 2026";
 const CONTACT_EMAIL = "emirhanync@gmail.com";
 
 function Section({
@@ -110,6 +110,12 @@ export default function TermsPage() {
               Privacy Policy
             </a>
             .
+          </p>
+          <p>
+            If you join the optional leaderboard, you choose a nickname that
+            is shown to other users. Nicknames must not be offensive,
+            impersonate others, or contain personal information; we may
+            remove entries that violate this.
           </p>
         </Section>
 
