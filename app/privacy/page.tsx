@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "How Zenova LifeScore collects, uses, and protects your data.",
 };
 
-const LAST_UPDATED = "September 21, 2026";
+const LAST_UPDATED = "November 10, 2026";
 const CONTACT_EMAIL = "emirhanync@gmail.com";
 
 function Section({
@@ -68,6 +68,17 @@ export default function PrivacyPage() {
           </p>
         </Section>
 
+        <Section title="AI features and your consent">
+          <p>
+            Zenova&apos;s AI features (AI Coach, Weekly Report and food photo
+            scanning) send the data described below to third-party AI
+            providers. Before your first AI request the app asks you to
+            tap <strong>Accept &amp; Enable AI Features</strong>; nothing is
+            sent to these providers unless you accept, and the rest of Zenova
+            keeps working if you decline.
+          </p>
+        </Section>
+
         <Section title="Photos you submit for food scanning">
           <p>
             When you use the food photo scanner, the image is sent to our
@@ -87,11 +98,24 @@ export default function PrivacyPage() {
               policies so only you can read your own data.
             </li>
             <li>
-              <strong>xAI (Grok)</strong> — powers the AI coach and food photo
-              analysis. Messages you send to the coach and photos you submit
-              for scanning are sent to xAI&apos;s API to generate a response; xAI
-              processes this data to return the result and does not receive
-              your account identity.
+              <strong>xAI (Grok)</strong> — powers the AI coach, the weekly
+              report and food photo analysis. Messages you send to the coach,
+              photos you submit for scanning, a few non-identifying profile
+              preferences (goal, diet type, fitness and activity level,
+              gender, workout frequency and environment) and aggregated
+              weekly stats or recent sleep, mood and energy values are sent to
+              xAI&apos;s API to generate a response; xAI processes this data to
+              return the result and does not receive your name, email or
+              account identity.
+            </li>
+            <li>
+              <strong>TypeSafe (Jev)</strong> — runs a safety check on AI
+              features. The text of your coach messages, the coach&apos;s replies
+              and the item names and calorie figures from a food scan are sent
+              to TypeSafe&apos;s API so we can detect requests or replies about
+              medical advice or dangerous dieting and respond safely.
+              TypeSafe does not receive your name, email, account identity or
+              photos.
             </li>
             <li>
               <strong>RevenueCat</strong> — manages subscription purchases and
